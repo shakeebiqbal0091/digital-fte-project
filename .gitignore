@@ -1,0 +1,8 @@
+.venv/
+credentials.json
+token.json
+*service-account*.json
+*.json-key.json
+data/
+.claude/state/
+.claude/monitoring/

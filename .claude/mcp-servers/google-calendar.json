@@ -1,0 +1,8 @@
+{
+  "name": "google-calendar",
+  "command": "claude-mcp-server-google-calendar",
+  "args": ["--calendar-id", "primary"],
+  "env": {
+    "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/credentials.json"
+  }
+}

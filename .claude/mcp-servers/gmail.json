@@ -1,0 +1,151 @@
+{
+  "name": "gmail",
+  "version": "1.0.0",
+  "displayName": "Gmail Integration",
+  "description": "Email access and management for the Digital FTE",
+  "tools": [
+    {
+      "name": "read-emails",
+      "description": "Read emails from inbox with filtering options",
+      "arguments": {
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of emails to read (default: 10)",
+          "default": 10
+        },
+        "unread_only": {
+          "type": "boolean",
+          "description": "Only return unread emails",
+          "default": false
+        },
+        "from": {
+          "type": "string",
+          "description": "Filter by sender email address"
+        },
+        "subject_contains": {
+          "type": "string",
+          "description": "Filter by subject text"
+        }
+      }
+    },
+    {
+      "name": "draft-email",
+      "description": "Create a draft email to be sent later",
+      "arguments": {
+        "to": {
+          "type": "string",
+          "description": "Recipient email address (required)"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Email subject line (required)"
+        },
+        "body": {
+          "type": "string",
+          "description": "Email body content (required)"
+        },
+        "cc": {
+          "type": "string",
+          "description": "CC recipient email address"
+        },
+        "bcc": {
+          "type": "string",
+          "description": "BCC recipient email address"
+        },
+        "schedule_send": {
+          "type": "string",
+          "description": "ISO 8601 datetime string for scheduled sending"
+        }
+      }
+    },
+    {
+      "name": "send-email",
+      "description": "Send email immediately",
+      "arguments": {
+        "to": {
+          "type": "string",
+          "description": "Recipient email address (required)"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Email subject line (required)"
+        },
+        "body": {
+          "type": "string",
+          "description": "Email body content (required)"
+        },
+        "cc": {
+          "type": "string",
+          "description": "CC recipient email address"
+        },
+        "bcc": {
+          "type": "string",
+          "description": "BCC recipient email address"
+        }
+      }
+    },
+    {
+      "name": "organize-emails",
+      "description": "Move emails to folders/labels",
+      "arguments": {
+        "email_ids": {
+          "type": "array",
+          "description": "List of email IDs to organize",
+          "items": {"type": "string"}
+        },
+        "label": {
+          "type": "string",
+          "description": "Label to apply to emails"
+        },
+        "move_to": {
+          "type": "string",
+          "description": "Folder to move emails to"
+        }
+      }
+    },
+    {
+      "name": "search-emails",
+      "description": "Search email history",
+      "arguments": {
+        "query": {
+          "type": "string",
+          "description": "Search query string (Gmail search syntax)"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of results (default: 20)"
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "required": [
+      "api_key",
+      "client_id",
+      "client_secret",
+      "refresh_token"
+    ],
+    "properties": {
+      "api_key": {
+        "type": "string",
+        "description": "Gmail API key"
+      },
+      "client_id": {
+        "type": "string",
+        "description": "OAuth client ID"
+      },
+      "client_secret": {
+        "type": "string",
+        "description": "OAuth client secret"
+      },
+      "refresh_token": {
+        "type": "string",
+        "description": "OAuth refresh token"
+      },
+      "user_email": {
+        "type": "string",
+        "description": "Primary email address for the account"
+      }
+    }
+  }
+}
